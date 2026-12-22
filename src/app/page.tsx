@@ -189,10 +189,10 @@ export default function HomePage() {
               <Link key={p.title} href={`/services/${p.service}`} data-reveal className="card card-hover group flex flex-col overflow-hidden">
                 <div className="relative">
                   <ProjectArt kind={p.art} />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/80 bg-white/80 px-3 py-1 text-xs font-semibold text-navy-950">{p.cat}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-h3">{p.title}</h3>
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 self-start">{p.cat}</span>
+                  <h3 className="text-h3 mt-3">{p.title}</h3>
                   <p className="mt-2 flex-1 text-[0.95rem]">{p.text}</p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-600">
                     View service <Icon name="arrow" className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1.5" />

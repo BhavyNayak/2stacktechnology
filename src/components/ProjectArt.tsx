@@ -8,7 +8,7 @@ export type ArtKind = "invoice" | "erp" | "saas" | "seo" | "mobile" | "web";
  */
 export function ProjectArt({ kind }: { kind: ArtKind }) {
   return (
-    <div aria-hidden className="relative h-52 overflow-hidden bg-[linear-gradient(135deg,#eef1ff_0%,#e6eeff_45%,#e3f6ff_100%)]">
+    <div aria-hidden className="@container relative h-52 overflow-hidden bg-[linear-gradient(135deg,#eef1ff_0%,#e6eeff_45%,#e3f6ff_100%)]">
       <div className="dot-grid absolute inset-0 opacity-70" />
       <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(109,59,239,0.22),transparent)]" />
       <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-[radial-gradient(closest-side,rgba(56,189,248,0.25),transparent)]" />
@@ -21,7 +21,8 @@ const panel = "rounded-xl border border-white/80 bg-white/90 shadow-[0_12px_30px
 
 const scenes: Record<ArtKind, React.ReactNode> = {
   invoice: (
-    <div className="absolute inset-0 flex items-center justify-center gap-3 px-6">
+    // The row is ~23rem wide: scale it down on narrow cards instead of letting flexbox squash it.
+    <div className="absolute inset-0 flex scale-[0.68] items-center justify-center gap-3 whitespace-nowrap @[19rem]:scale-[0.8] @[22rem]:scale-90 @[25rem]:scale-100 [&>*]:shrink-0">
       <div className={`${panel} w-28 p-3`}>
         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-navy-950"><Icon name="docs" className="h-3.5 w-3.5 text-blue-600" /> INV-2041</div>
         <div className="mt-2 space-y-1.5">

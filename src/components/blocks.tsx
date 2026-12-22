@@ -7,8 +7,8 @@ import type { Service } from "@/data/services";
 /* ─────────────────────────── Hero visual ─────────────────────────── */
 export function HeroVisual() {
   const chips = [
-    { icon: "agent" as const, title: "AI agent", text: "Invoice posted to ledger", pos: "left-[-4%] top-[14%]", delay: "0s" },
-    { icon: "cloud" as const, title: "Deploy", text: "Production is live", pos: "right-[-6%] top-[34%]", delay: "1.4s" },
+    { icon: "agent" as const, title: "AI agent", text: "Invoice posted to ledger", pos: "left-0 top-[14%] 2xl:left-[-4%]", delay: "0s" },
+    { icon: "cloud" as const, title: "Deploy", text: "Production is live", pos: "right-0 top-[34%] 2xl:right-[-6%]", delay: "1.4s" },
     { icon: "search" as const, title: "SEO", text: "Sitemap indexed", pos: "left-[6%] bottom-[10%]", delay: "0.8s" },
   ];
   return (
@@ -68,7 +68,7 @@ export function ServiceCard({ s, dark = false, className = "", children }: { s: 
     <Link
       href={`/services/${s.slug}`}
       data-reveal
-      className={`spotlight group flex h-full flex-col rounded-2xl border p-7 transition-[transform,border-color,background-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 ${
+      className={`spotlight group flex h-full min-w-0 flex-col rounded-2xl border p-6 sm:p-7 transition-[transform,border-color,background-color] duration-500 ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1 ${
         dark ? "border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.05]" : "card"
       } ${className}`}
     >
@@ -100,17 +100,17 @@ export function ServicesBento({ services }: { services: Service[] }) {
   const mk = services.find((s) => s.slug === "digital-marketing")!;
   const rest = services.filter((s) => s !== ai && s !== mk);
   return (
-    <div className="grid gap-4 lg:grid-cols-12">
+    <div className="grid gap-4 lg:grid-cols-12 [&>*]:min-w-0">
       <ServiceCard s={ai} dark className="lg:col-span-7">
         <MiniAgent />
       </ServiceCard>
       <ServiceCard s={mk} dark className="lg:col-span-5">
         <MiniFunnel />
       </ServiceCard>
-      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4 [&>*]:min-w-0">
         {rest.slice(0, 4).map((s) => <ServiceCard key={s.slug} s={s} dark />)}
       </div>
-      <div className="grid gap-4 sm:grid-cols-3 lg:col-span-12">
+      <div className="grid gap-4 sm:grid-cols-3 lg:col-span-12 [&>*]:min-w-0">
         {rest.slice(4).map((s) => <ServiceCard key={s.slug} s={s} dark />)}
       </div>
     </div>
@@ -119,10 +119,11 @@ export function ServicesBento({ services }: { services: Service[] }) {
 
 function MiniAgent() {
   return (
-    <div aria-hidden className="mt-6 flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3 text-[0.72rem] text-blue-100/80">
+    <div aria-hidden className="mt-6 flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5 text-[0.68rem] text-blue-100/80 sm:gap-2 sm:p-3 sm:text-[0.72rem]">
       {["PDF", "Agent", "Ledger", "CRM", "Email"].map((t, i, a) => (
-        <span key={t} className="flex flex-1 items-center gap-2">
-          <span className={`flex-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-center font-semibold ${t === "Agent" ? "bg-brand text-white" : "bg-white/[0.06]"}`}>{t}</span>
+        // The last step drops out on very narrow phones so the row never forces the card wider.
+        <span key={t} className={`flex min-w-0 flex-1 items-center gap-2 ${i === a.length - 1 ? "max-[380px]:hidden" : ""}`}>
+          <span className={`min-w-0 flex-1 whitespace-nowrap rounded-lg px-1.5 py-1.5 text-center font-semibold sm:px-2 ${t === "Agent" ? "bg-brand text-white" : "bg-white/[0.06]"}`}>{t}</span>
           {i < a.length - 1 && (
             <span className="relative hidden h-px w-6 shrink-0 bg-white/15 sm:block"><span className="packet !h-1.5 !w-1.5 !-mt-[3px] bg-orange-500" style={{ animationDelay: `${i * 0.5}s` }} /></span>
           )}

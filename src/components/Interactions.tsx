@@ -41,6 +41,23 @@ export function Interactions() {
       );
       revealEls.forEach((el) => io.observe(el));
       cleanups.push(() => io.disconnect());
+
+      // Fallback: a fast fling or an anchor jump can carry an element past the viewport between two
+      // observer checks, so it would never reveal. Reveal anything the visitor has already reached.
+      let pending = revealEls;
+      let sraf = 0;
+      const sweep = () => {
+        sraf = 0;
+        pending = pending.filter((el) => {
+          if (el.classList.contains("is-in")) return false;
+          if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add("is-in"); io.unobserve(el); return false; }
+          return true;
+        });
+        if (!pending.length) window.removeEventListener("scroll", onRevealScroll);
+      };
+      const onRevealScroll = () => { if (!sraf) sraf = requestAnimationFrame(sweep); };
+      window.addEventListener("scroll", onRevealScroll, { passive: true });
+      cleanups.push(() => { window.removeEventListener("scroll", onRevealScroll); cancelAnimationFrame(sraf); });
     } else {
       revealEls.forEach((el) => el.classList.add("is-in"));
     }
@@ -68,18 +85,25 @@ export function Interactions() {
     cleanups.push(() => cio.disconnect());
 
     // ── Sticky process: active step ──
+    // Position-based (not an observer band) so a fast scroll can never skip a step.
     document.querySelectorAll<HTMLElement>("[data-steps]").forEach((list) => {
       const items = Array.from(list.querySelectorAll<HTMLElement>("[data-step]"));
-      const sio = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          const idx = items.indexOf(e.target as HTMLElement);
-          items.forEach((it, i) => it.toggleAttribute("data-active", i <= idx));
-          list.style.setProperty("--progress", String((idx + 1) / items.length));
-        }
-      }, { rootMargin: "-45% 0px -45% 0px" });
-      items.forEach((it) => sio.observe(it));
-      cleanups.push(() => sio.disconnect());
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        const line = window.innerHeight * 0.55;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let idx = -1;
+        items.forEach((it, i) => { if (it.getBoundingClientRect().top < line) idx = i; });
+        if (atBottom && list.getBoundingClientRect().bottom <= window.innerHeight) idx = items.length - 1;
+        items.forEach((it, i) => it.toggleAttribute("data-active", i <= idx));
+        list.style.setProperty("--progress", String((idx + 1) / items.length));
+      };
+      const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      cleanups.push(() => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); });
     });
 
     // ── Pointer effects (fine pointers only) ──

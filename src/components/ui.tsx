@@ -92,7 +92,7 @@ export function CtaPanel({ title = "Got a project? Let's stack it up.", text }: 
       <div className="container-x">
         <div data-reveal="scale" className="relative overflow-hidden rounded-[2rem] bg-navy-950 px-6 py-16 text-center text-white sm:px-12 md:py-24">
           <HeroBackdrop dark />
-          <svg aria-hidden className="orbit pointer-events-none absolute left-1/2 top-1/2 h-[52rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 opacity-70" viewBox="0 0 400 400">
+          <svg aria-hidden className="orbit pointer-events-none absolute left-1/2 top-1/2 hidden h-[52rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 opacity-70 [mask-image:radial-gradient(closest-side,transparent_50%,black_74%)] md:block" viewBox="0 0 400 400">
             <ellipse cx="200" cy="200" rx="190" ry="68" fill="none" stroke="#F59E0B" strokeWidth="1" strokeDasharray="2 6" transform="rotate(-18 200 200)" />
             <ellipse cx="200" cy="200" rx="150" ry="150" fill="none" stroke="#38BDF8" strokeOpacity="0.25" strokeDasharray="1 7" />
           </svg>
@@ -107,7 +107,9 @@ export function CtaPanel({ title = "Got a project? Let's stack it up.", text }: 
               {site.booking ? (
                 <a href={site.booking} target="_blank" rel="noopener noreferrer" className="btn-outline-light magnetic"><Icon name="calendar" className="h-4 w-4" /> Book a 30-min call</a>
               ) : (
-                <a href={`mailto:${site.email}`} className="btn-outline-light magnetic"><Icon name="mail" className="h-4 w-4" /> {site.email}</a>
+                <a href={`mailto:${site.email}`} className="btn-outline-light magnetic max-w-full">
+                  <Icon name="mail" className="h-4 w-4 shrink-0" /> <span className="sm:hidden">Email us<span className="sr-only"> at {site.email}</span></span><span className="hidden sm:inline">{site.email}</span>
+                </a>
               )}
             </div>
           </div>
