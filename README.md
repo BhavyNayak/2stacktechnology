@@ -89,7 +89,7 @@ To turn it on the first time, open the repo's **Settings → Pages** and set **S
 
 The static copy has no server, so on GitHub Pages:
 
-- the contact form sends through FormSubmit (formsubmit.co) to info@. The first submission sends an activation email to info@; click **Activate Form** once;
+- the contact form sends through Web3Forms (web3forms.com) to twostacktechnologies@outlook.com. The access key is in `src/config/site.ts` and can be overridden with the `WEB3FORMS_KEY` repo variable. If Web3Forms is unreachable, visitors get a pre-filled "Email us instead" button;
 - the www redirect and security headers are skipped;
 - images are served as-is, without resizing.
 
