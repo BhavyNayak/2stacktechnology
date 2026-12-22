@@ -3,7 +3,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/ui";
-import { site } from "@/config/site";
+import { emailDirectory, site } from "@/config/site";
 import { breadcrumbSchema, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -28,10 +28,23 @@ export default function ContactPage() {
       <section className="pb-24">
         <div className="container-x grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
           <aside className="space-y-4">
-            <a href={`mailto:${site.email}`} className="card card-hover flex items-start gap-4 p-6">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-600"><Icon name="mail" /></span>
-              <span><span className="block font-semibold text-navy-950">Email</span><span className="break-all">{site.email}</span></span>
-            </a>
+            <div className="card p-6">
+              <div className="flex items-center gap-4">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-600"><Icon name="mail" /></span>
+                <h2 className="font-semibold text-navy-950">Email the right team</h2>
+              </div>
+              <ul className="mt-5 divide-y divide-silver-200">
+                {emailDirectory.map((e) => (
+                  <li key={e.address} className="py-3 first:pt-0 last:pb-0">
+                    <a href={`mailto:${e.address}`} className="group block">
+                      <span className="block text-[0.8rem] font-semibold uppercase tracking-wider text-slate-500">{e.label}</span>
+                      <span className="block break-all font-semibold text-blue-700 group-hover:underline">{e.address}</span>
+                      <span className="block text-[0.9rem]">{e.note}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
             {site.phone && (
               <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="card card-hover flex items-start gap-4 p-6">
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-600"><Icon name="phone" /></span>

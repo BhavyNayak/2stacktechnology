@@ -58,7 +58,8 @@ Copy `.env.example` to `.env.local` locally, or set these in Vercel → Settings
 
 Search the code for `PLACEHOLDER`.
 
-- [ ] Real mailboxes for `hello@` and `sales@2stacktechnologies.com`
+- [x] Zoho mailboxes `info@` and `sales@2stacktechnologies.com`
+- [ ] Add `support@`, `partners@`, `billing@` and `careers@` as aliases of info@ in Zoho Mail Admin
 - [ ] Phone/WhatsApp number, city and state (hidden while empty)
 - [ ] Social profile URLs (hidden while empty)
 - [ ] A Calendly or Cal.com link (the "Book a call" button is hidden while empty)
@@ -88,7 +89,7 @@ To turn it on the first time, open the repo's **Settings → Pages** and set **S
 
 The static copy has no server, so on GitHub Pages:
 
-- the contact form opens the visitor's email app with the message filled in, instead of sending through Resend;
+- the contact form sends through FormSubmit (formsubmit.co) to info@. The first submission sends an activation email to info@; click **Activate Form** once;
 - the www redirect and security headers are skipped;
 - images are served as-is, without resizing.
 

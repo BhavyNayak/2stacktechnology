@@ -31,6 +31,9 @@ export function Footer() {
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 hover:text-white"><Icon name="mail" className="h-4 w-4" />{site.email}</a>
             </li>
+            <li>
+              <a href={`mailto:${site.salesEmail}`} className="inline-flex items-center gap-2 hover:text-white"><Icon name="briefcase" className="h-4 w-4" />{site.salesEmail}</a>
+            </li>
             {site.phone && (
               <li>
                 <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-white"><Icon name="phone" className="h-4 w-4" />{site.phone}</a>

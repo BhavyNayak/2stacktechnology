@@ -30,16 +30,38 @@ export function ContactForm() {
       return;
     }
     setErrors({});
+    const d = parsed.data as Record<string, string | undefined>;
+    const service = services.find((s) => s.slug === d.service)?.title ?? "Something else";
     if (isStaticExport) {
-      // No server on static hosting: hand the message to the visitor's email app instead.
-      const d = parsed.data as Record<string, unknown>;
-      const service = services.find((s) => s.slug === d.service)?.title ?? "Something else";
-      const body = Object.entries({ Name: d.name, Email: d.email, Company: d.company, Budget: d.budget, Service: service })
-        .filter(([, v]) => v)
-        .map(([k, v]) => `${k}: ${v}`)
-        .join("\n");
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${service}`)}&body=${encodeURIComponent(`${body}\n\n${d.message ?? ""}`)}`;
-      setStatus("sent");
+      // Static hosting has no server: FormSubmit relays the message to the info@ inbox.
+      setStatus("sending");
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `New enquiry: ${service} from ${d.name}`,
+            _template: "table",
+            _captcha: "false",
+            _honey: d.website ?? "",
+            _replyto: d.email,
+            Name: d.name,
+            Email: d.email,
+            Phone: d.phone || "-",
+            Company: d.company || "-",
+            Budget: d.budget || "-",
+            Service: service,
+            Message: d.message,
+            Page: window.location.href,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && String(json.success) === "true") return setStatus("sent");
+        throw new Error(json.message);
+      } catch {
+        setStatus("error");
+        setMessage(`We couldn't send your message right now. Please email us at ${site.email}.`);
+      }
       return;
     }
     setStatus("sending");
@@ -63,9 +85,8 @@ export function ContactForm() {
     return (
       <div role="status" className="card flex flex-col items-center p-10 text-center">
         <span className="bg-brand grid h-16 w-16 place-items-center rounded-full text-white"><Icon name="check" className="h-8 w-8" strokeWidth={2.4} /></span>
-        <h2 className="text-h3 mt-6">{isStaticExport ? "Almost there: press send in your email app." : "Thanks! Your message is on its way."}</h2>
+        <h2 className="text-h3 mt-6">Thanks! Your message is on its way.</h2>
         <p className="mt-3 max-w-sm">
-          {isStaticExport ? <>Your message is ready in your email app. If it didn&apos;t open, write to us at <a className="font-semibold text-blue-700 underline" href={`mailto:${site.email}`}>{site.email}</a>. </> : null}
           We&apos;ll reply within one working day with next steps and honest advice on scope, timeline and cost.
         </p>
       </div>

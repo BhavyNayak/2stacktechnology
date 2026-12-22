@@ -10,8 +10,8 @@ export const site = {
   secondaryTagline: "Innovate · Build · Grow",
   description:
     "2Stack Technologies builds AI agents, custom ERP and CRM, SaaS, mobile apps and fast websites, then grows them with SEO and digital marketing. One team, from idea to growth.",
-  email: "hello@2stacktechnologies.com", // PLACEHOLDER mailbox
-  salesEmail: "sales@2stacktechnologies.com", // PLACEHOLDER mailbox
+  email: "info@2stacktechnologies.com", // Main inbox (Zoho Mail). Contact form submissions arrive here.
+  salesEmail: "sales@2stacktechnologies.com",
   phone: "", // PLACEHOLDER e.g. "+91 00000 00000". Hidden when empty.
   whatsapp: "", // PLACEHOLDER digits only, e.g. "910000000000". Hidden when empty.
   address: {
@@ -31,6 +31,19 @@ export const site = {
   foundingYear: "2026", // PLACEHOLDER: confirm
   locale: "en_IN",
 };
+
+/**
+ * Team inboxes shown on the contact page. info@ and sales@ are live Zoho mailboxes; the rest
+ * should be added as free aliases in Zoho Mail Admin (Users → info@ → Email alias) so they all land in one inbox.
+ */
+export const emailDirectory = [
+  { label: "General enquiries", address: "info@2stacktechnologies.com", note: "Questions about us or our services", schema: "customer service" },
+  { label: "New projects & quotes", address: "sales@2stacktechnologies.com", note: "Scopes, pricing and proposals", schema: "sales" },
+  { label: "Client support", address: "support@2stacktechnologies.com", note: "Help with a live project or product", schema: "technical support" },
+  { label: "Partnerships", address: "partners@2stacktechnologies.com", note: "Agencies, resellers and collaborations", schema: "partnerships" },
+  { label: "Billing & invoices", address: "billing@2stacktechnologies.com", note: "Payments, GST invoices and receipts", schema: "billing support" },
+  { label: "Careers", address: "careers@2stacktechnologies.com", note: "Join the team or send your portfolio", schema: "careers" },
+];
 
 export const nav = [
   { label: "Services", href: "/services" },

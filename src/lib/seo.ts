@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, site, socialLinks } from "@/config/site";
+import { absoluteUrl, emailDirectory, site, socialLinks } from "@/config/site";
 
 type PageMeta = {
   title: string;
@@ -67,8 +67,7 @@ export const organizationSchema = () => ({
       priceRange: "₹₹",
       foundingDate: site.foundingYear,
       contactPoint: [
-        { "@type": "ContactPoint", contactType: "sales", email: site.salesEmail, availableLanguage: ["English", "Hindi"] },
-        { "@type": "ContactPoint", contactType: "customer support", email: site.email, availableLanguage: ["English", "Hindi"] },
+        ...emailDirectory.map((e) => ({ "@type": "ContactPoint", contactType: e.schema, email: e.address, availableLanguage: ["English", "Hindi"] })),
       ],
       ...(socialLinks.length ? { sameAs: socialLinks.map((s) => s.href) } : {}),
     },
