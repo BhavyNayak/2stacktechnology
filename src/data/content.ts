@@ -6,9 +6,9 @@ export const techStack = [
 
 // These are statements of how we work, not invented metrics. Replace with real numbers when available.
 export const stats = [
-  { value: "9", label: "Services under one roof, from code to customers" },
-  { value: "1", label: "Team from idea to launch to growth, with no hand-offs" },
-  { value: "100%", label: "Of the code, cloud and domains are owned by you" },
+  { value: "9", count: 9, label: "Services under one roof, from code to customers" },
+  { value: "1", count: 1, label: "Team from idea to launch to growth, with no hand-offs" },
+  { value: "100%", count: 100, suffix: "%", label: "Of the code, cloud and domains are owned by you" },
   { value: "IST", label: "India-based, working with clients worldwide" },
 ];
 
@@ -21,14 +21,14 @@ export const processSteps = [
 ];
 
 export const industries = [
-  { title: "Retail & D2C brands", text: "Stores, inventory, forecasting and performance marketing." },
-  { title: "Finance, tax & accounting", text: "Document AI, ledgers and compliance workflows." },
-  { title: "Healthcare & wellness", text: "Booking, member management and patient apps." },
-  { title: "Restaurants & hospitality", text: "POS analytics, ordering and local SEO." },
-  { title: "Education & EdTech", text: "Learning platforms, apps and lead generation." },
-  { title: "Real estate", text: "CRMs, listing sites and ad campaigns." },
-  { title: "Manufacturing", text: "ERP, quality inspection and IoT dashboards." },
-  { title: "Professional services", text: "Client portals, automation and websites that rank." },
+  { icon: "cart" as const, title: "Retail & D2C brands", text: "Stores, inventory, forecasting and performance marketing." },
+  { icon: "finance" as const, title: "Finance, tax & accounting", text: "Document AI, ledgers and compliance workflows." },
+  { icon: "heart" as const, title: "Healthcare & wellness", text: "Booking, member management and patient apps." },
+  { icon: "food" as const, title: "Restaurants & hospitality", text: "POS analytics, ordering and local SEO." },
+  { icon: "cap" as const, title: "Education & EdTech", text: "Learning platforms, apps and lead generation." },
+  { icon: "home" as const, title: "Real estate", text: "CRMs, listing sites and ad campaigns." },
+  { icon: "factory" as const, title: "Manufacturing", text: "ERP, quality inspection and IoT dashboards." },
+  { icon: "briefcase" as const, title: "Professional services", text: "Client portals, automation and websites that rank." },
 ];
 
 export const tiers = [
@@ -88,10 +88,10 @@ export const homeFaqs = [
  * These are NOT client case studies. Replace with real projects (and add /work/[slug] pages) when available.
  */
 export const showcase = [
-  { cat: "AI", title: "Invoice-to-ledger agent", text: "Reads supplier invoices, checks them against purchase orders and posts entries for approval.", service: "ai-integration" },
-  { cat: "ERP & CRM", title: "Multi-branch operations ERP", text: "Inventory, billing, members and staff across locations, with live dashboards.", service: "erp-crm" },
-  { cat: "SaaS", title: "Subscription SaaS platform", text: "Workspaces, roles, usage billing and an admin console, ready for scale.", service: "custom-software" },
-  { cat: "Marketing", title: "Local SEO & ads launch", text: "Technical SEO, Google Business Profile, a search campaign and a conversion-tracked landing page.", service: "digital-marketing" },
-  { cat: "Mobile", title: "Offline field-sales app", text: "Orders, catalogue and visits that work without signal, synced to the ERP.", service: "mobile-apps" },
-  { cat: "Websites", title: "Scroll-story product site", text: "An animated product site built with GSAP, with Core Web Vitals in the green.", service: "websites" },
+  { cat: "AI", art: "invoice" as const, title: "Invoice-to-ledger agent", text: "Reads supplier invoices, checks them against purchase orders and posts entries for approval.", service: "ai-integration" },
+  { cat: "ERP & CRM", art: "erp" as const, title: "Multi-branch operations ERP", text: "Inventory, billing, members and staff across locations, with live dashboards.", service: "erp-crm" },
+  { cat: "SaaS", art: "saas" as const, title: "Subscription SaaS platform", text: "Workspaces, roles, usage billing and an admin console, ready for scale.", service: "custom-software" },
+  { cat: "Marketing", art: "seo" as const, title: "Local SEO & ads launch", text: "Technical SEO, Google Business Profile, a search campaign and a conversion-tracked landing page.", service: "digital-marketing" },
+  { cat: "Mobile", art: "mobile" as const, title: "Offline field-sales app", text: "Orders, catalogue and visits that work without signal, synced to the ERP.", service: "mobile-apps" },
+  { cat: "Websites", art: "web" as const, title: "Scroll-story product site", text: "An animated product site built with GSAP, with Core Web Vitals in the green.", service: "websites" },
 ];

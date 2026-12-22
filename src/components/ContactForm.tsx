@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Icon } from "./Icon";
 import { services } from "@/data/services";
 import { budgets, contactSchema } from "@/lib/contact-schema";
+import { isStaticExport, site } from "@/config/site";
 
 type Errors = Partial<Record<string, string[]>>;
 
@@ -29,6 +30,18 @@ export function ContactForm() {
       return;
     }
     setErrors({});
+    if (isStaticExport) {
+      // No server on static hosting: hand the message to the visitor's email app instead.
+      const d = parsed.data as Record<string, unknown>;
+      const service = services.find((s) => s.slug === d.service)?.title ?? "Something else";
+      const body = Object.entries({ Name: d.name, Email: d.email, Company: d.company, Budget: d.budget, Service: service })
+        .filter(([, v]) => v)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join("\n");
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${service}`)}&body=${encodeURIComponent(`${body}\n\n${d.message ?? ""}`)}`;
+      setStatus("sent");
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(parsed.data) });
@@ -50,8 +63,11 @@ export function ContactForm() {
     return (
       <div role="status" className="card flex flex-col items-center p-10 text-center">
         <span className="bg-brand grid h-16 w-16 place-items-center rounded-full text-white"><Icon name="check" className="h-8 w-8" strokeWidth={2.4} /></span>
-        <h2 className="text-h3 mt-6">Thanks! Your message is on its way.</h2>
-        <p className="mt-3 max-w-sm">We&apos;ll reply within one working day with next steps and honest advice on scope, timeline and cost.</p>
+        <h2 className="text-h3 mt-6">{isStaticExport ? "Almost there: press send in your email app." : "Thanks! Your message is on its way."}</h2>
+        <p className="mt-3 max-w-sm">
+          {isStaticExport ? <>Your message is ready in your email app. If it didn&apos;t open, write to us at <a className="font-semibold text-blue-700 underline" href={`mailto:${site.email}`}>{site.email}</a>. </> : null}
+          We&apos;ll reply within one working day with next steps and honest advice on scope, timeline and cost.
+        </p>
       </div>
     );
   }

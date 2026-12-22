@@ -5,6 +5,8 @@ import { articles } from "@/data/insights";
 
 const SITE_UPDATED = new Date("2026-12-22");
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const page = (path: string, priority: number, changeFrequency: "weekly" | "monthly" | "yearly" = "monthly", lastModified = SITE_UPDATED) => ({
     url: absoluteUrl(path), lastModified, changeFrequency, priority,

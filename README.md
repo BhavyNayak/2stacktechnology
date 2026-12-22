@@ -1,7 +1,8 @@
 # 2Stack Technologies website
 
 Marketing site for **Two Stack Technologies** (https://2stacktechnologies.com).
-It is built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger, Lenis and Motion, and is deployed on Vercel.
+It is built with Next.js 15 (App Router), TypeScript and Tailwind CSS v4, and is deployed on Vercel.
+All motion is plain CSS plus one small script ([src/components/Interactions.tsx](src/components/Interactions.tsx)). There is no animation library.
 
 ## Run it
 
@@ -22,9 +23,27 @@ To rebuild the logo cutouts, favicons and OG image from the source JPEGs in the 
 | The 9 services (copy, SEO titles, FAQs, tech) | `src/data/services.ts` |
 | Home content: stats, process, industries, tiers, FAQ, example engagements | `src/data/content.ts` |
 | Blog articles | `src/data/insights.ts` |
-| Colors, fonts, type scale, buttons, cards | `src/app/globals.css` |
+| Colors, fonts, type scale, buttons, cards, all animations | `src/app/globals.css` |
+| Scroll reveals, count-ups, spotlight, magnetic buttons, sticky process | `src/components/Interactions.tsx` |
+| Illustrations on the engagement cards (SVG/HTML, no images) | `src/components/ProjectArt.tsx` |
 | SEO helpers and JSON-LD | `src/lib/seo.ts` |
 | Contact form API | `src/app/api/contact/route.ts` |
+
+## Performance
+
+Lighthouse results on the production build (`npm run build && npm start`; warm runs):
+
+| Page | Mobile | Desktop |
+|---|---|---|
+| Home | 96 · 100 · 100 · 100 | 100 · 100 · 100 · 100 |
+| Service page | 97 · 100 · 100 · 100 | 100 · 100 · 100 · 100 |
+| Work, About, Contact, Articles | 95–97 · 100 · 100 · 100 | 100 · 100 · 100 · 100 |
+
+(Scores are Performance · Accessibility · Best Practices · SEO. CLS is 0 on every page.)
+
+`npm run dev` is much slower than this by design, because it compiles each page on first request. Judge speed with `npm run build && npm start`.
+
+**Reduced motion:** visitors whose system asks for reduced motion (Windows: Settings → Accessibility → Visual effects → Animation effects off) get fade-ins only. There is no movement, parallax or marquee.
 
 ## Environment variables
 
@@ -60,3 +79,18 @@ Search the code for `PLACEHOLDER`.
 1. Add both `2stacktechnologies.com` and `www.2stacktechnologies.com` in Vercel → Domains.
 2. Verify the domain in Google Search Console and submit `https://2stacktechnologies.com/sitemap.xml`.
 3. Create a Google Business Profile once the address is final.
+
+## GitHub Pages preview
+
+Every push to `main` runs `.github/workflows/pages.yml`. It builds a static copy with
+`NEXT_PUBLIC_STATIC_EXPORT=1` and publishes it at `https://bhavynayak.github.io/2stacktechnology/`.
+To turn it on the first time, open the repo's **Settings → Pages** and set **Source** to **GitHub Actions**.
+
+The static copy has no server, so on GitHub Pages:
+
+- the contact form opens the visitor's email app with the message filled in, instead of sending through Resend;
+- the www redirect and security headers are skipped;
+- images are served as-is, without resizing.
+
+Canonical and Open Graph URLs still point to `https://2stacktechnologies.com`. For the real launch, use Vercel. If you point the
+domain at GitHub Pages instead, add it under Settings → Pages → Custom domain and remove `NEXT_PUBLIC_BASE_PATH` from the workflow.

@@ -51,3 +51,11 @@ export const socialLinks = (
   .map(([label, href]) => ({ label, href }));
 
 export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();
+
+/**
+ * Static hosting (GitHub Pages) serves the site under a sub-path such as /2stacktechnology.
+ * next/link adds it automatically; plain asset URLs (next/image strings, manifest) use asset().
+ */
+export const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const isStaticExport = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
+export const asset = (path: string) => `${basePath}${path}`;

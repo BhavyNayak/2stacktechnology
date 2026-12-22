@@ -15,9 +15,6 @@ export function LegalPage({ title, path, updated, sections }: { title: string; p
               <p>{s.p}</p>
             </section>
           ))}
-          <p className="mt-10 rounded-xl border border-orange-500/40 bg-orange-500/10 p-4 text-sm">
-            This page is a general template. Have it reviewed by a qualified legal adviser before relying on it.
-          </p>
         </div>
       </section>
     </>

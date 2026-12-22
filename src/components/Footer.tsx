@@ -17,9 +17,9 @@ const company = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden bg-navy-950 text-blue-100/75">
-      <div aria-hidden className="pointer-events-none absolute -top-40 right-[-10%] h-[28rem] w-[28rem] rounded-full bg-blue-600/20 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute bottom-[-12rem] left-[-8%] h-[24rem] w-[24rem] rounded-full bg-violet-600/20 blur-3xl" />
+    <footer className="cv-auto relative overflow-hidden bg-ink text-blue-100/75">
+      <div aria-hidden className="aurora aurora-dark opacity-70" />
+      <div aria-hidden className="dot-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black)]" />
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_0.8fr_0.8fr] lg:py-20">
         <div className="max-w-sm">
           <Logo dark />
@@ -72,6 +72,10 @@ export function Footer() {
             </ul>
           )}
         </div>
+      </div>
+      {/* Big outlined wordmark: one line, sized to the viewport so it always fits */}
+      <div aria-hidden className="container-x relative select-none pb-8">
+        <p className="text-outline-light whitespace-nowrap text-center font-display text-[clamp(2.5rem,13vw,10.5rem)] font-bold leading-none tracking-tight">TWO STACK</p>
       </div>
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-start justify-between gap-2 py-6 text-[0.85rem] text-blue-100/55 sm:flex-row sm:items-center">

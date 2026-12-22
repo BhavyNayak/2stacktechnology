@@ -34,7 +34,8 @@ const markBox = box(330, 220, 960, 880);
 const mark = await knockOut(sharp(SRC_MARK).extract(markBox));
 const markBuf = await mark.toBuffer();
 await sharp(markBuf).resize(512, 512, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(`${OUT}/logo-mark.png`);
-await sharp(markBuf).resize(160, 160, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toFile(`${OUT}/logo-mark-160.png`);
+await sharp(markBuf).resize(720, 720, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 80, alphaQuality: 90 }).toFile(`${OUT}/logo-mark.webp`);
+await sharp(markBuf).resize(160, 160, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png({ palette: true, quality: 85, effort: 10 }).toFile(`${OUT}/logo-mark-160.png`);
 
 
 // Hero artwork: transparent mark at large size already covered; banner for OG
@@ -47,9 +48,11 @@ async function tile(size, file) {
   const inner = await sharp(markBuf).resize(size - pad * 2, size - pad * 2, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
   const r = Math.round(size * 0.22);
   const bg = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${r}" fill="#ffffff"/></svg>`);
-  await sharp(bg).composite([{ input: inner, left: pad, top: pad }]).png().toFile(file);
+  const flat = await sharp(bg).composite([{ input: inner, left: pad, top: pad }]).png().toBuffer();
+  // palette PNG keeps favicons tiny
+  await sharp(flat).png({ palette: true, quality: 82, effort: 10, compressionLevel: 9 }).toFile(file);
 }
-await tile(512, "src/app/icon.png");
+await tile(192, "src/app/icon.png");
 await tile(180, "src/app/apple-icon.png");
 await tile(48, `${OUT}/favicon-48.png`);
 console.log("done");

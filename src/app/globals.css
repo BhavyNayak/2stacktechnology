@@ -5,40 +5,51 @@
   --color-navy-950: #0a1640;
   --color-navy-900: #0f1f5c;
   --color-navy-800: #172a73;
+  --color-ink: #070f2e;
   --color-blue-600: #1e4fd8;
   --color-blue-500: #2f6bff;
   --color-blue-100: #e3ebff;
+  --color-blue-50: #f0f4ff;
   --color-cyan-400: #38bdf8;
   --color-violet-600: #6d3bef;
+  --color-violet-400: #9b7bff;
   --color-orange-500: #f59e0b;
-  --color-orange-600: #d97706;
+  --color-orange-600: #b45309; /* text-safe orange: 5:1 on white */
   --color-silver-300: #c7ccda;
   --color-silver-200: #dde1ea;
   --color-slate-600: #475569;
   --color-slate-500: #5b6678;
   --color-slate-50: #f6f7fb;
 
-  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: "Rupee", var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Rupee", var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
 
-  --shadow-card: 0 10px 30px -12px rgb(30 79 216 / 0.18);
-  --shadow-card-hover: 0 22px 44px -16px rgb(30 79 216 / 0.32);
+  --shadow-card: 0 1px 2px rgb(10 22 64 / 0.04), 0 12px 32px -14px rgb(30 79 216 / 0.18);
+  --shadow-card-hover: 0 1px 2px rgb(10 22 64 / 0.05), 0 28px 50px -20px rgb(30 79 216 / 0.35);
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Render ₹ from a system font so the browser never downloads Inter's 80 KB latin-ext file for one glyph */
+@font-face {
+  font-family: "Rupee";
+  src: local("Segoe UI"), local("Arial"), local("Roboto"), local("Helvetica Neue"), local("Noto Sans");
+  unicode-range: U+20B9;
 }
 
 /* ── Base ───────────────────────────────────────────────────────────────── */
 @layer base {
   html {
+    scroll-behavior: smooth;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
+    interpolate-size: allow-keywords;
   }
   body {
     @apply bg-slate-50 font-sans text-slate-600 antialiased;
     font-size: 1rem;
     line-height: 1.65;
-    text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 {
     @apply font-display text-navy-950;
@@ -49,46 +60,63 @@
   :focus-visible {
     outline: 2px solid var(--color-blue-500);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 8px;
   }
+  /* Mouse clicks shouldn't leave a ring on links and buttons */
+  a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
 }
 
 /* ── Type scale ─────────────────────────────────────────────────────────── */
+@utility text-display {
+  /* scales with viewport so the fixed hero lines always fit */
+  font-size: clamp(2.1rem, 10.5vw, 5.1rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  @media (min-width: 1024px) { font-size: clamp(3.2rem, 5.2vw, 5.1rem); }
+}
 @utility text-h1 {
-  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
 @utility text-h2 {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
-  line-height: 1.1;
-  letter-spacing: -0.015em;
-  font-weight: 650;
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 @utility text-h3 {
-  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
   line-height: 1.3;
+  letter-spacing: -0.01em;
   font-weight: 600;
 }
 @utility text-lead {
-  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
   line-height: 1.65;
 }
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
 
-/* ── Brand gradient helpers ─────────────────────────────────────────────── */
+/* ── Brand helpers ──────────────────────────────────────────────────────── */
 @utility bg-brand {
   background-image: linear-gradient(135deg, #6d3bef 0%, #1e4fd8 50%, #38bdf8 100%);
 }
 @utility text-gradient {
-  background-image: linear-gradient(100deg, #6d3bef 0%, #1e4fd8 45%, #2f9bff 100%);
+  background-image: linear-gradient(100deg, #6d3bef 0%, #1e4fd8 50%, #2f9bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility text-gradient-light {
+  background-image: linear-gradient(100deg, #b9a4ff 0%, #7fb0ff 50%, #7fe0ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -102,42 +130,104 @@
 @utility section-y {
   padding-block: clamp(4.5rem, 9vw, 8rem);
 }
+@utility dot-grid {
+  background-image: radial-gradient(rgb(30 79 216 / 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+@utility dot-grid-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
 
-/* ── Components ─────────────────────────────────────────────────────────── */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition duration-300;
-  transition-timing-function: var(--ease-out-expo);
+  @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold whitespace-nowrap;
+  transition: transform 0.35s var(--ease-out-expo), background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 
 @layer components {
   .btn-primary {
-    @apply btn bg-blue-600 text-white hover:bg-blue-500 hover:-translate-y-0.5;
-    box-shadow: 0 10px 24px -10px rgb(30 79 216 / 0.7);
+    @apply btn bg-blue-600 text-white hover:bg-blue-500;
+    box-shadow: 0 10px 24px -10px rgb(30 79 216 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.18);
   }
+  .btn-primary .btn-arrow { transition: transform 0.35s var(--ease-out-expo); }
+  .btn-primary:hover .btn-arrow { transform: translateX(3px); }
   .btn-ghost {
-    @apply btn border border-silver-300 bg-white/60 text-navy-950 backdrop-blur hover:border-blue-500 hover:text-blue-600;
+    @apply btn border border-silver-300 bg-white/70 text-navy-950 hover:border-blue-500 hover:text-blue-600;
   }
-  .btn-light {
-    @apply btn bg-white text-navy-950 hover:-translate-y-0.5 hover:bg-blue-100;
-  }
-  .btn-outline-light {
-    @apply btn border border-white/30 text-white hover:border-white hover:bg-white/10;
-  }
+  .btn-light { @apply btn bg-white text-navy-950 hover:bg-blue-100; }
+  .btn-outline-light { @apply btn border border-white/25 text-white hover:border-white/70 hover:bg-white/10; }
+
   .card {
-    @apply rounded-xl border border-silver-300/60 bg-white transition duration-500;
+    @apply rounded-2xl border border-silver-300/60 bg-white;
     box-shadow: var(--shadow-card);
-    transition-timing-function: var(--ease-out-expo);
+    transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.3s;
   }
   .card-hover:hover {
-    @apply -translate-y-1 border-blue-500/50;
+    @apply -translate-y-1 border-blue-500/40;
     box-shadow: var(--shadow-card-hover);
   }
   .chip {
-    @apply inline-flex items-center rounded-full border border-silver-300/70 bg-white px-3 py-1 font-mono text-[0.75rem] font-medium text-navy-900;
+    @apply inline-flex items-center rounded-full border border-silver-300/70 bg-white px-3 py-1 font-mono text-[0.74rem] font-medium text-navy-900;
   }
   .chip-dark {
-    @apply inline-flex items-center rounded-full border border-white/12 bg-white/5 px-3 py-1 font-mono text-[0.75rem] font-medium text-blue-100/85;
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[0.74rem] font-medium text-blue-100/80;
   }
+
+  /* Spotlight: a glow that follows the pointer, plus a lit border */
+  .spotlight { position: relative; isolation: isolate; }
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(47 107 255 / 0.18), transparent 60%);
+  }
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    padding: 1px;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgb(56 189 248 / 0.9), rgb(109 59 239 / 0.5) 40%, transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  .spotlight:hover::before, .spotlight:hover::after { opacity: 1; }
+
+  /* Animated gradient border (featured tier). Rotates a pseudo-element with transform: compositor-only, no repaints */
+  .border-spin { position: relative; overflow: hidden; isolation: isolate; }
+  .border-spin::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    aspect-ratio: 1;
+    margin: -100% 0 0 -100%;
+    z-index: -2;
+    background: conic-gradient(#6d3bef, #1e4fd8, #38bdf8, #f59e0b, #6d3bef);
+    animation: spin 6s linear infinite;
+  }
+  .border-spin::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    border-radius: calc(1rem - 1.5px);
+    background: var(--color-ink);
+    z-index: -1;
+  }
+
+  /* Skip rendering work for off-screen sections until they're near the viewport */
+  .cv-auto { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
   .prose-2s h2 { @apply mt-12 mb-4 text-[1.6rem] font-semibold leading-tight; }
   .prose-2s p { @apply mb-5 text-[1.075rem] leading-[1.8]; }
   .prose-2s ul { @apply mb-6 space-y-2.5 pl-0; }
@@ -145,53 +235,151 @@
   .prose-2s li::before {
     content: "";
     @apply absolute top-[0.7em] left-1 h-1.5 w-3.5 rounded-sm bg-blue-600;
-    box-shadow: 0 4px 0 -1px #2f6bff55, 0 8px 0 -2px #38bdf855;
   }
 }
 
-/* ── Motion (only when the user allows it) ──────────────────────────────── */
+/* ── Aurora background (no filters: soft radial gradients moved with transforms) ── */
+.aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.aurora::before, .aurora::after {
+  content: "";
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+}
+.aurora::before {
+  left: -25vmax;
+  top: -38vmax;
+  background: radial-gradient(closest-side, rgb(109 59 239 / 0.22), rgb(109 59 239 / 0.08) 55%, transparent);
+}
+.aurora::after {
+  right: -28vmax;
+  top: -22vmax;
+  background: radial-gradient(closest-side, rgb(56 189 248 / 0.22), rgb(47 107 255 / 0.08) 55%, transparent);
+}
+/* Only the homepage hero aurora drifts, and only on larger screens: big animated layers are costly on phones */
+@media (min-width: 1024px) and (pointer: fine) {
+  .aurora-live::before { will-change: transform; animation: drift-a 22s ease-in-out infinite alternate; }
+  .aurora-live::after { will-change: transform; animation: drift-b 26s ease-in-out infinite alternate; }
+}
+.aurora-dark::before { background: radial-gradient(closest-side, rgb(109 59 239 / 0.35), rgb(109 59 239 / 0.1) 55%, transparent); }
+.aurora-dark::after { background: radial-gradient(closest-side, rgb(30 79 216 / 0.45), rgb(56 189 248 / 0.1) 55%, transparent); }
+@keyframes drift-a { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.1); } }
+@keyframes drift-b { to { transform: translate3d(-10vmax, 10vmax, 0) scale(0.95); } }
+
+/* ── Hero headline: word rise + rotating word ── */
+.word-rise { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.word-rise > span { display: inline-block; }
+.motion-ok .word-rise > span { animation: rise 0.9s var(--ease-out-expo) both; animation-delay: calc(var(--i) * 70ms + 80ms); }
+@keyframes rise { from { transform: translateY(105%); } }
+
+.rotator { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.rotator > span { grid-area: 1 / 1; }
+html:not(.motion-ok) .rotator > span:not(:first-child) { visibility: hidden; }
+/* One word at a time: the outgoing word fades out completely (22%→25%) before the next one rises in (its 0%→3%) */
+.motion-ok .rotator > span { animation: rotate-word 10s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; animation-delay: calc(var(--i) * 2.5s); opacity: 0; }
+.motion-ok .rotator > span:first-child { animation-name: rotate-word-first; opacity: 1; }
+@keyframes rotate-word {
+  0% { opacity: 0; transform: translateY(45%); }
+  3%, 22% { opacity: 1; transform: translateY(0); }
+  25%, 100% { opacity: 0; transform: translateY(-45%); }
+}
+@keyframes rotate-word-first {
+  0%, 22% { opacity: 1; transform: translateY(0); }
+  25%, 97% { opacity: 0; transform: translateY(-45%); }
+  97.01% { opacity: 0; transform: translateY(45%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up { animation: fade-up 0.9s var(--ease-out-expo) both; animation-delay: var(--delay, 0ms); }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
+/* Transform-only entrance for above-the-fold content, so it counts as painted immediately (good LCP) */
+.rise-in { animation: rise-in 1s var(--ease-out-expo) both; animation-delay: var(--delay, 0ms); }
+@keyframes rise-in { from { transform: translateY(18px); } }
+html:not(.motion-ok) .fade-up, html:not(.motion-ok) .rise-in { animation: none; }
+
+/* ── Reveal on scroll (classes toggled by Interactions.tsx) ── */
 .motion-ok [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
 }
+.motion-ok [data-reveal="scale"] { transform: scale(0.96); }
+.motion-ok [data-reveal="left"] { transform: translateX(-24px); }
+.motion-ok [data-reveal="grow"] { transform: scaleX(0.2); transform-origin: left center; opacity: 0.3; }
+.motion-ok [data-reveal].is-in { opacity: 1; transform: none; }
+/* Reduced motion: fade only, no movement */
+.motion-reduce [data-reveal] { opacity: 0; transition: opacity 0.7s ease; transition-delay: var(--d, 0ms); }
+.motion-reduce [data-reveal].is-in { opacity: 1; }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track { animation: marquee 48s linear infinite; }
+/* ── Tilt zone (hero visual parallax) ── */
+[data-tilt] { transition: transform 0.6s var(--ease-out-expo); transform: perspective(1000px) rotateY(calc(var(--tx, 0) * 10deg)) rotateX(calc(var(--ty, 0) * -10deg)); }
+[data-tilt] .depth-1 { transform: translate3d(calc(var(--tx, 0) * 18px), calc(var(--ty, 0) * 18px), 0); transition: transform 0.6s var(--ease-out-expo); }
+[data-tilt] .depth-2 { transform: translate3d(calc(var(--tx, 0) * -26px), calc(var(--ty, 0) * -26px), 0); transition: transform 0.6s var(--ease-out-expo); }
+
+/* ── Magnetic buttons ── */
+.magnetic { transition: transform 0.45s var(--ease-out-expo); }
+
+/* ── Marquees ── */
+@keyframes marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.marquee-track { animation: marquee 44s linear infinite; will-change: transform; }
 .marquee-track.reverse { animation-direction: reverse; }
+.marquee-track.slow { animation-duration: 70s; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
+.text-outline { color: transparent; -webkit-text-stroke: 1.5px rgb(30 79 216 / 0.35); }
+.text-outline-light { color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / 0.22); }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-12px); }
-}
+/* ── Small loops used in illustrations ── */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .animate-float { animation: float 7s ease-in-out infinite; }
-
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
-.orbit { animation: orbit-spin 28s linear infinite; }
+.orbit { animation: orbit-spin 30s linear infinite; }
+@keyframes pulse-dot { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+.pulse-dot { animation: pulse-dot 2.2s ease-in-out infinite; }
+@keyframes travel { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 8px); opacity: 0; } }
+.packet { position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 99px; animation: travel 2.4s ease-in-out infinite; }
+@keyframes bar-grow { from { transform: scaleY(0.15); } }
+.bar { transform-origin: bottom; }
+.is-in .bar, .group:hover .bar { animation: bar-grow 1s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 80ms); }
+@keyframes draw { from { stroke-dashoffset: var(--len, 300); } }
+.is-in .draw, .group:hover .draw { stroke-dasharray: var(--len, 300); animation: draw 1.6s var(--ease-out-expo) both; }
+@keyframes tick-in { from { opacity: 0; transform: translateX(-8px); } }
+.is-in .tick, .group:hover .tick { animation: tick-in 0.6s var(--ease-out-expo) both; animation-delay: calc(var(--i, 0) * 160ms + 300ms); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin 3s linear infinite; }
+@keyframes scroll-y { 0%, 15% { transform: translateY(0); } 85%, 100% { transform: translateY(-46%); } }
+.scroll-y { animation: scroll-y 5s ease-in-out infinite alternate; }
 
-@keyframes dash { to { stroke-dashoffset: -40; } }
-.flow-line { stroke-dasharray: 6 8; animation: dash 1.6s linear infinite; }
+/* ── Sticky process progress ── */
+[data-steps] { --progress: 0; }
+.steps-line { transform-origin: top; transform: scaleY(var(--progress)); transition: transform 0.6s var(--ease-out-expo); }
+[data-step] .step-dot { transition: background-color 0.4s, border-color 0.4s, color 0.4s, box-shadow 0.4s; }
+[data-step][data-active] .step-dot { background: var(--color-blue-600); border-color: var(--color-blue-600); color: #fff; box-shadow: 0 0 0 6px rgb(47 107 255 / 0.15); }
+[data-step] .step-card { transition: opacity 0.5s, transform 0.5s var(--ease-out-expo); }
+.motion-ok [data-step]:not([data-active]) .step-card { opacity: 0.45; }
 
-@keyframes pulse-dot {
-  0%, 100% { opacity: 0.35; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.25); }
+/* ── FAQ: smooth open where supported ── */
+details::details-content { block-size: 0; overflow: clip; transition: block-size 0.45s var(--ease-out-expo), content-visibility 0.45s allow-discrete; }
+details[open]::details-content { block-size: auto; }
+
+/* ── Scroll progress bar (CSS scroll-driven, no JS) ── */
+.scroll-progress { transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress { animation: progress linear both; animation-timeline: scroll(root); }
+  @keyframes progress { to { transform: scaleX(1); } }
 }
-.pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
 
+/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
+  html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+  /* Opacity fades and hover glows don't move anything, so they stay */
+  .motion-reduce [data-reveal] { transition-duration: 0.7s !important; }
+  .spotlight::before, .spotlight::after, .btn, .card { transition-duration: 0.3s !important; }
 }
-
-/* Lenis */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }

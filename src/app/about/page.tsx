@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { Marquee, ProcessSteps } from "@/components/blocks";
 import { CtaPanel, PageHero, SectionHeading } from "@/components/ui";
@@ -33,8 +34,8 @@ export default function AboutPage() {
       <section className="section-y bg-white">
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
           <div data-reveal className="relative mx-auto w-full max-w-md">
-            <div aria-hidden className="absolute inset-[10%] rounded-full bg-blue-500/20 blur-3xl" />
-            <Image src="/brand/logo-mark.png" alt="The 2Stack Technologies 2S mark: two stacked layers joined by an orbit" width={512} height={512} className="relative" />
+            <div aria-hidden className="absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,rgba(47,107,255,0.25),transparent)]" />
+            <Image src={asset("/brand/logo-mark.png")} alt="The 2Stack Technologies 2S mark: two stacked layers joined by an orbit" width={512} height={512} className="relative" />
           </div>
           <div>
             <SectionHeading eyebrow="Why “Two Stack”?" title="Two stacks. One team." />

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ProcessSteps, ServiceCard } from "@/components/blocks";
-import { CtaPanel, Faq, PageHero, SectionHeading } from "@/components/ui";
+import { CtaPanel, Faq, HeroBackdrop, PageHero, SectionHeading } from "@/components/ui";
 import { getService, services } from "@/data/services";
 import { articles } from "@/data/insights";
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from "@/lib/seo";
@@ -63,13 +63,13 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Deliverables (dark) */}
-      <section id="deliverables" className="section-y relative overflow-hidden bg-navy-950">
-        <div aria-hidden className="absolute -right-40 -top-20 h-[32rem] w-[32rem] rounded-full bg-blue-600/20 blur-3xl" />
+      <section id="deliverables" className="section-y relative overflow-hidden bg-ink">
+        <HeroBackdrop dark />
         <div className="container-x relative">
           <SectionHeading dark eyebrow="What you get" title={`What you get with ${s.title}`} />
           <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {s.deliverables.map((d, i) => (
-              <li key={d.title} data-reveal className="rounded-xl border border-white/10 bg-white/[0.04] p-7">
+              <li key={d.title} data-reveal className="spotlight rounded-2xl border border-white/[0.08] bg-white/[0.03] p-7">
                 <span className="font-mono text-sm text-cyan-400">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="text-h3 mt-4 !text-white">{d.title}</h3>
                 <p className="mt-2 text-blue-100/70">{d.text}</p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
+import { ProjectArt } from "@/components/ProjectArt";
 import { CtaPanel, PageHero, SectionHeading } from "@/components/ui";
 import { showcase } from "@/data/content";
 import { getService } from "@/data/services";
@@ -29,14 +30,9 @@ export default function WorkPage() {
             const svc = getService(p.service);
             return (
               <article key={p.title} data-reveal className="card card-hover group flex flex-col overflow-hidden">
-                <div className="bg-brand relative h-44 overflow-hidden">
-                  <div aria-hidden className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,0.18)_1px,transparent_1px)] [background-size:18px_18px]" />
-                  {svc && (
-                    <span aria-hidden className="absolute bottom-5 left-6 grid h-14 w-14 place-items-center rounded-2xl bg-white/15 text-white backdrop-blur">
-                      <Icon name={svc.icon} className="h-7 w-7" />
-                    </span>
-                  )}
-                  <span className="absolute right-4 top-4 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{p.cat}</span>
+                <div className="relative">
+                  <ProjectArt kind={p.art} />
+                  <span className="absolute left-4 top-4 rounded-full border border-white/80 bg-white/80 px-3 py-1 text-xs font-semibold text-navy-950">{p.cat}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="eyebrow text-orange-600">Example engagement</p>

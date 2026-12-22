@@ -32,7 +32,8 @@ export default function ServicesPage() {
         intro="From the first line of code to the first thousand customers. Pick one service or combine several. Either way, you work with a single team that owns the result."
         crumbs={[{ name: "Services", path: "/services" }]}
       />
-      <section className="pb-24">
+      <section className="pb-24" aria-labelledby="all-services">
+        <h2 id="all-services" className="sr-only">All 9 services</h2>
         <div className="container-x grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => <ServiceCard key={s.slug} s={s} />)}
         </div>

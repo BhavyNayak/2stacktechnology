@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 import { nav, site } from "@/config/site";
@@ -71,11 +70,13 @@ export function Header() {
         </div>
       </div>
 
-      <header
-        className={`sticky top-0 z-50 transition-all duration-500 ${
-          scrolled ? "border-b border-silver-300/50 bg-white/75 shadow-[0_8px_30px_-18px_rgba(10,22,64,0.35)] backdrop-blur-xl" : "border-b border-transparent bg-transparent"
-        }`}
-      >
+      <header className="sticky top-0 z-50">
+        <span aria-hidden className="scroll-progress absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-violet-600 via-blue-600 to-orange-500" />
+        <div
+          className={`transition-[background-color,box-shadow,border-color] duration-500 ${
+            scrolled ? "border-b border-silver-300/50 bg-white/85 shadow-[0_10px_30px_-20px_rgba(10,22,64,0.4)] backdrop-blur-md" : "border-b border-transparent"
+          }`}
+        >
         <div className="container-x flex h-[4.5rem] items-center justify-between">
           <Logo />
           <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -84,18 +85,18 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`relative rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${
+                className={`group relative rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors ${
                   isActive(item.href) ? "text-blue-600" : "text-navy-950 hover:text-blue-600"
                 }`}
               >
                 {item.label}
-                {isActive(item.href) && <span className="absolute inset-x-4 -bottom-0.5 h-0.5 rounded-full bg-orange-500" />}
+                <span className={`absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-orange-500 transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
               </Link>
             ))}
           </nav>
           <div className="flex items-center gap-3">
-            <Link href="/contact" className="btn-primary hidden !px-5 !py-2.5 sm:inline-flex">
-              Start a project <Icon name="arrow" className="h-4 w-4" />
+            <Link href="/contact" className="btn-primary magnetic hidden !px-5 !py-2.5 sm:inline-flex">
+              Start a project <Icon name="arrow" className="btn-arrow h-4 w-4" />
             </Link>
             <button
               ref={toggleRef}
@@ -110,45 +111,43 @@ export function Header() {
             </button>
           </div>
         </div>
+        </div>
       </header>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            ref={sheetRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menu"
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-[60] flex flex-col bg-navy-950 px-6 pb-10 pt-5 text-white lg:hidden"
-          >
-            <div className="flex items-center justify-between">
-              <Logo dark />
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full border border-white/20">
-                <Icon name="close" />
-              </button>
-            </div>
-            <nav aria-label="Mobile" className="mt-12 flex flex-col">
-              {[{ label: "Home", href: "/" }, ...nav, { label: "Contact", href: "/contact" }].map((item, i) => (
-                <motion.div key={item.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i + 0.1 }}>
-                  <Link href={item.href} className="flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl font-semibold">
-                    {item.label}
-                    <Icon name="arrow" className="h-5 w-5 text-orange-500" />
-                  </Link>
-                </motion.div>
-              ))}
-            </nav>
-            <div className="mt-auto space-y-4">
-              <Link href="/contact" className="btn-light w-full">Start a project</Link>
-              <a href={`mailto:${site.email}`} className="block text-center text-blue-100/80">{site.email}</a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div
+        id="mobile-menu"
+        ref={sheetRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        hidden={!open}
+        className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-navy-950 px-6 pb-10 pt-5 text-white lg:hidden"
+      >
+        <div aria-hidden className="aurora aurora-dark" />
+        <div className="relative flex items-center justify-between">
+          <Logo dark />
+          <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full border border-white/20">
+            <Icon name="close" />
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="relative mt-12 flex flex-col">
+          {[{ label: "Home", href: "/" }, ...nav, { label: "Contact", href: "/contact" }].map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              style={{ "--delay": `${60 * i + 60}ms` } as React.CSSProperties}
+              className="fade-up flex items-center justify-between border-b border-white/10 py-4 font-display text-3xl font-semibold"
+            >
+              {item.label}
+              <Icon name="arrow" className="h-5 w-5 text-orange-500" />
+            </Link>
+          ))}
+        </nav>
+        <div className="relative mt-auto space-y-4">
+          <Link href="/contact" className="btn-light w-full">Start a project</Link>
+          <a href={`mailto:${site.email}`} className="block text-center text-blue-100/80">{site.email}</a>
+        </div>
+      </div>
     </>
   );
 }

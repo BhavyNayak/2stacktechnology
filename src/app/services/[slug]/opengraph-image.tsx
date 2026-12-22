@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
 import { getService, services } from "@/data/services";
 
+export const dynamic = "force-static";
+
 export const alt = "2Stack Technologies service";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
