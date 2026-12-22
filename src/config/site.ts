@@ -1,0 +1,53 @@
+// Single source of truth for company, contact and SEO details.
+// Values marked PLACEHOLDER must be replaced before launch.
+
+export const site = {
+  name: "2Stack Technologies",
+  legalName: "Two Stack Technologies",
+  shortName: "2Stack",
+  url: "https://2stacktechnologies.com",
+  tagline: "Stack · Innovate · Transform",
+  secondaryTagline: "Innovate · Build · Grow",
+  description:
+    "2Stack Technologies builds AI agents, custom ERP and CRM, SaaS, mobile apps and fast websites, then grows them with SEO and digital marketing. One team, from idea to growth.",
+  email: "hello@2stacktechnologies.com", // PLACEHOLDER mailbox
+  salesEmail: "sales@2stacktechnologies.com", // PLACEHOLDER mailbox
+  phone: "", // PLACEHOLDER e.g. "+91 00000 00000". Hidden when empty.
+  whatsapp: "", // PLACEHOLDER digits only, e.g. "910000000000". Hidden when empty.
+  address: {
+    locality: "", // PLACEHOLDER city
+    region: "", // PLACEHOLDER state
+    country: "IN",
+    countryName: "India",
+  },
+  timezone: "IST (GMT+5:30)",
+  booking: "", // PLACEHOLDER Calendly or Cal.com link. The "Book a call" button is hidden when empty.
+  social: {
+    linkedin: "", // PLACEHOLDER
+    instagram: "", // PLACEHOLDER
+    github: "", // PLACEHOLDER
+    x: "", // PLACEHOLDER
+  },
+  foundingYear: "2026", // PLACEHOLDER: confirm
+  locale: "en_IN",
+};
+
+export const nav = [
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
+] as const;
+
+export const socialLinks = (
+  [
+    ["LinkedIn", site.social.linkedin],
+    ["Instagram", site.social.instagram],
+    ["GitHub", site.social.github],
+    ["X", site.social.x],
+  ] as const
+)
+  .filter(([, href]) => href)
+  .map(([label, href]) => ({ label, href }));
+
+export const absoluteUrl = (path = "/") => new URL(path, site.url).toString();

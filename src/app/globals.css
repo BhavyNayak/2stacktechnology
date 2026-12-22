@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/* ── Design tokens (sampled from the 2Stack logo) ───────────────────────── */
+@theme {
+  --color-navy-950: #0a1640;
+  --color-navy-900: #0f1f5c;
+  --color-navy-800: #172a73;
+  --color-blue-600: #1e4fd8;
+  --color-blue-500: #2f6bff;
+  --color-blue-100: #e3ebff;
+  --color-cyan-400: #38bdf8;
+  --color-violet-600: #6d3bef;
+  --color-orange-500: #f59e0b;
+  --color-orange-600: #d97706;
+  --color-silver-300: #c7ccda;
+  --color-silver-200: #dde1ea;
+  --color-slate-600: #475569;
+  --color-slate-500: #5b6678;
+  --color-slate-50: #f6f7fb;
+
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --shadow-card: 0 10px 30px -12px rgb(30 79 216 / 0.18);
+  --shadow-card-hover: 0 22px 44px -16px rgb(30 79 216 / 0.32);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-slate-50 font-sans text-slate-600 antialiased;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-navy-950;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-blue-600); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* ── Type scale ─────────────────────────────────────────────────────────── */
+@utility text-h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility text-h2 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+}
+@utility text-h3 {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+  line-height: 1.3;
+  font-weight: 600;
+}
+@utility text-lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  line-height: 1.65;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* ── Brand gradient helpers ─────────────────────────────────────────────── */
+@utility bg-brand {
+  background-image: linear-gradient(135deg, #6d3bef 0%, #1e4fd8 50%, #38bdf8 100%);
+}
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #6d3bef 0%, #1e4fd8 45%, #2f9bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+@utility section-y {
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+/* ── Components ─────────────────────────────────────────────────────────── */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.95rem] font-semibold transition duration-300;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn bg-blue-600 text-white hover:bg-blue-500 hover:-translate-y-0.5;
+    box-shadow: 0 10px 24px -10px rgb(30 79 216 / 0.7);
+  }
+  .btn-ghost {
+    @apply btn border border-silver-300 bg-white/60 text-navy-950 backdrop-blur hover:border-blue-500 hover:text-blue-600;
+  }
+  .btn-light {
+    @apply btn bg-white text-navy-950 hover:-translate-y-0.5 hover:bg-blue-100;
+  }
+  .btn-outline-light {
+    @apply btn border border-white/30 text-white hover:border-white hover:bg-white/10;
+  }
+  .card {
+    @apply rounded-xl border border-silver-300/60 bg-white transition duration-500;
+    box-shadow: var(--shadow-card);
+    transition-timing-function: var(--ease-out-expo);
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 border-blue-500/50;
+    box-shadow: var(--shadow-card-hover);
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-silver-300/70 bg-white px-3 py-1 font-mono text-[0.75rem] font-medium text-navy-900;
+  }
+  .chip-dark {
+    @apply inline-flex items-center rounded-full border border-white/12 bg-white/5 px-3 py-1 font-mono text-[0.75rem] font-medium text-blue-100/85;
+  }
+  .prose-2s h2 { @apply mt-12 mb-4 text-[1.6rem] font-semibold leading-tight; }
+  .prose-2s p { @apply mb-5 text-[1.075rem] leading-[1.8]; }
+  .prose-2s ul { @apply mb-6 space-y-2.5 pl-0; }
+  .prose-2s li { @apply relative pl-7 text-[1.05rem]; }
+  .prose-2s li::before {
+    content: "";
+    @apply absolute top-[0.7em] left-1 h-1.5 w-3.5 rounded-sm bg-blue-600;
+    box-shadow: 0 4px 0 -1px #2f6bff55, 0 8px 0 -2px #38bdf855;
+  }
+}
+
+/* ── Motion (only when the user allows it) ──────────────────────────────── */
+.motion-ok [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.animate-float { animation: float 7s ease-in-out infinite; }
+
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.orbit { animation: orbit-spin 28s linear infinite; }
+
+@keyframes dash { to { stroke-dashoffset: -40; } }
+.flow-line { stroke-dasharray: 6 8; animation: dash 1.6s linear infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+.pulse-dot { animation: pulse-dot 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track { animation: none; }
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
