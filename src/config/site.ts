@@ -12,6 +12,8 @@ export const site = {
     "2Stack Technologies builds AI agents, custom ERP and CRM, SaaS, mobile apps and fast websites, then grows them with SEO and digital marketing. One team, from idea to growth.",
   email: "info@2stacktechnologies.com", // Main inbox (Zoho Mail). Contact form submissions arrive here.
   salesEmail: "sales@2stacktechnologies.com",
+  // Free Web3Forms access key (web3forms.com). Public by design; when set, the static site's form uses it instead of FormSubmit.
+  web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
   phone: "", // PLACEHOLDER e.g. "+91 00000 00000". Hidden when empty.
   whatsapp: "", // PLACEHOLDER digits only, e.g. "910000000000". Hidden when empty.
   address: {

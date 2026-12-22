@@ -22,6 +22,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState("");
+  const [mailto, setMailto] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -36,35 +37,45 @@ export function ContactForm() {
     setErrors({});
     const d = parsed.data as Record<string, string | undefined>;
     const service = services.find((s) => s.slug === d.service)?.title ?? "Something else";
+    const subject = `New enquiry: ${service} from ${d.name}`;
+    const fields: Record<string, string> = {
+      Name: d.name ?? "", Email: d.email ?? "", Phone: d.phone || "-", Company: d.company || "-",
+      Budget: d.budget || "-", Service: service, Message: d.message ?? "", Page: window.location.href,
+    };
+    // Prepared email the visitor can send themselves if the form service is down.
+    setMailto(`mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      Object.entries(fields).filter(([k]) => k !== "Page").map(([k, v]) => `${k}: ${v}`).join("\n"),
+    )}`);
     if (isStaticExport) {
-      // Static hosting has no server: FormSubmit relays the message to the info@ inbox.
+      // Static hosting has no server: a form relay emails the message to the info@ inbox.
+      // FormData (multipart) is a "simple" CORS request, so the browser skips the slow preflight.
       setStatus("sending");
+      const body = new FormData();
+      let url: string;
+      if (site.web3formsKey) {
+        url = "https://api.web3forms.com/submit";
+        body.append("access_key", site.web3formsKey);
+        body.append("subject", subject);
+        body.append("from_name", "2Stack website");
+        body.append("replyto", fields.Email);
+        body.append("botcheck", d.website ?? "");
+      } else {
+        url = `https://formsubmit.co/ajax/${site.email}`;
+        body.append("_subject", subject);
+        body.append("_template", "table");
+        body.append("_captcha", "false");
+        body.append("_honey", d.website ?? "");
+        body.append("_replyto", fields.Email);
+      }
+      Object.entries(fields).forEach(([k, v]) => body.append(k, v));
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `New enquiry: ${service} from ${d.name}`,
-            _template: "table",
-            _captcha: "false",
-            _honey: d.website ?? "",
-            _replyto: d.email,
-            Name: d.name,
-            Email: d.email,
-            Phone: d.phone || "-",
-            Company: d.company || "-",
-            Budget: d.budget || "-",
-            Service: service,
-            Message: d.message,
-            Page: window.location.href,
-          }),
-        });
+        const res = await fetch(url, { method: "POST", body, headers: { Accept: "application/json" }, signal: AbortSignal.timeout(15000) });
         const json = await res.json().catch(() => ({}));
         if (res.ok && String(json.success) === "true") return setStatus("sent");
         throw new Error(json.message);
       } catch {
         setStatus("error");
-        setMessage(`We couldn't send your message right now. Please email us at ${site.email}.`);
+        setMessage("Our form couldn't send just now. Use the button below to send the same message from your email app, or write to us directly.");
       }
       return;
     }
@@ -156,7 +167,14 @@ export function ContactForm() {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {status === "error" && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2">{message}</p>
+        <div role="alert" className="flex flex-col gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+          <p>{message}</p>
+          {mailto && (
+            <a href={mailto} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700">
+              <Icon name="mail" className="h-4 w-4" /> Email us instead
+            </a>
+          )}
+        </div>
       )}
       <div className="flex flex-col items-start justify-between gap-4 sm:col-span-2 sm:flex-row sm:items-center">
         <p className="text-sm text-slate-500">We reply within one working day. No spam, ever.</p>
