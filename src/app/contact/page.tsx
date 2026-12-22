@@ -29,17 +29,18 @@ export default function ContactPage() {
         <div className="container-x grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
           <aside className="space-y-4">
             <div className="card p-6">
-              <div className="flex items-center gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-600"><Icon name="mail" /></span>
-                <h2 className="font-semibold text-navy-950">Email the right team</h2>
-              </div>
-              <ul className="mt-5 divide-y divide-silver-200">
+              <h2 className="font-semibold text-navy-950">Email the right team</h2>
+              <p className="mt-1 text-[0.9rem]">Every inbox is read by a real person on working days.</p>
+              <ul className="mt-5 space-y-1">
                 {emailDirectory.map((e) => (
-                  <li key={e.address} className="py-3 first:pt-0 last:pb-0">
-                    <a href={`mailto:${e.address}`} className="group block">
-                      <span className="block text-[0.8rem] font-semibold uppercase tracking-wider text-slate-500">{e.label}</span>
-                      <span className="block break-all font-semibold text-blue-700 group-hover:underline">{e.address}</span>
-                      <span className="block text-[0.9rem]">{e.note}</span>
+                  <li key={e.address}>
+                    <a href={`mailto:${e.address}`} className="group -mx-3 flex items-start gap-3.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-blue-50">
+                      <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-600 transition-colors group-hover:bg-blue-600 group-hover:text-white"><Icon name={e.icon} className="h-[1.1rem] w-[1.1rem]" /></span>
+                      <span className="min-w-0">
+                        <span className="block text-[0.78rem] font-semibold uppercase tracking-wider text-slate-500">{e.label}</span>
+                        <span className="block break-all font-semibold text-blue-700">{e.address}</span>
+                        <span className="block text-[0.88rem] leading-snug">{e.note}</span>
+                      </span>
                     </a>
                   </li>
                 ))}

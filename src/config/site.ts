@@ -32,18 +32,14 @@ export const site = {
   locale: "en_IN",
 };
 
-/**
- * Team inboxes shown on the contact page. info@ and sales@ are live Zoho mailboxes; the rest
- * should be added as free aliases in Zoho Mail Admin (Users → info@ → Email alias) so they all land in one inbox.
- */
+/** Team inboxes, shown on the contact page and in the footer. All are Zoho Mail addresses. */
 export const emailDirectory = [
-  { label: "General enquiries", address: "info@2stacktechnologies.com", note: "Questions about us or our services", schema: "customer service" },
-  { label: "New projects & quotes", address: "sales@2stacktechnologies.com", note: "Scopes, pricing and proposals", schema: "sales" },
-  { label: "Client support", address: "support@2stacktechnologies.com", note: "Help with a live project or product", schema: "technical support" },
-  { label: "Partnerships", address: "partners@2stacktechnologies.com", note: "Agencies, resellers and collaborations", schema: "partnerships" },
-  { label: "Billing & invoices", address: "billing@2stacktechnologies.com", note: "Payments, GST invoices and receipts", schema: "billing support" },
-  { label: "Careers", address: "careers@2stacktechnologies.com", note: "Join the team or send your portfolio", schema: "careers" },
-];
+  { label: "General enquiries", address: "info@2stacktechnologies.com", note: "Questions about us or our services", schema: "customer service", icon: "mail" },
+  { label: "New projects & quotes", address: "sales@2stacktechnologies.com", note: "Scopes, pricing and proposals", schema: "sales", icon: "briefcase" },
+  { label: "Client support", address: "support@2stacktechnologies.com", note: "Help with a live project or product", schema: "technical support", icon: "heart" },
+  { label: "IT & infrastructure", address: "it@2stacktechnologies.com", note: "Hosting, access, domains and email setup", schema: "IT support", icon: "layers" },
+  { label: "Security", address: "security@2stacktechnologies.com", note: "Report a vulnerability or security concern", schema: "security", icon: "shield" },
+] as const;
 
 export const nav = [
   { label: "Services", href: "/services" },

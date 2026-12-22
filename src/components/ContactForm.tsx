@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Icon } from "./Icon";
+import { Icon, type IconKey } from "./Icon";
 import { services } from "@/data/services";
 import { budgets, contactSchema } from "@/lib/contact-schema";
 import { isStaticExport, site } from "@/config/site";
@@ -11,10 +11,14 @@ type Errors = Partial<Record<string, string[]>>;
 
 const field = "mt-2 w-full rounded-xl border border-silver-300 bg-white px-4 py-3 text-navy-950 placeholder:text-slate-500/70 transition focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/15 aria-[invalid=true]:border-red-500";
 const label = "text-[0.9rem] font-semibold text-navy-950";
+// Selectable pill built on a native radio: keyboard, screen readers and form data all work as usual.
+const chip =
+  "group inline-flex cursor-pointer select-none items-center gap-2 rounded-full border border-silver-300 bg-white px-4 py-2.5 text-[0.9rem] font-medium text-navy-950 transition-all duration-200 hover:-translate-y-px hover:border-blue-400 hover:shadow-[0_6px_16px_-8px_rgba(37,99,235,0.45)] has-[:checked]:border-transparent has-[:checked]:bg-blue-600 has-[:checked]:text-white has-[:checked]:shadow-[0_8px_20px_-8px_rgba(37,99,235,0.7)] has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-blue-500/25";
 
 export function ContactForm() {
   const params = useSearchParams();
   const preset = params.get("service");
+  const initialService = services.some((s) => s.slug === preset) ? preset! : services[0].slug;
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [message, setMessage] = useState("");
@@ -99,13 +103,18 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate className="card grid gap-5 p-6 sm:grid-cols-2 sm:p-9">
-      <div className="sm:col-span-2">
-        <label htmlFor="service" className={label}>What can we help with?</label>
-        <select id="service" name="service" defaultValue={services.some((s) => s.slug === preset) ? preset! : services[0].slug} className={field}>
-          {services.map((s) => <option key={s.slug} value={s.slug}>{s.title}</option>)}
-          <option value="other">Something else</option>
-        </select>
-      </div>
+      <fieldset className="sm:col-span-2">
+        <legend className={label}>What can we help with?</legend>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {[...services.map((s) => ({ value: s.slug, title: s.title, icon: s.icon as IconKey })), { value: "other", title: "Something else", icon: "spark" as IconKey }].map((o) => (
+            <label key={o.value} className={chip}>
+              <input type="radio" name="service" value={o.value} defaultChecked={o.value === initialService} className="sr-only" />
+              <Icon name={o.icon} className="h-4 w-4 shrink-0 text-blue-600 transition-colors group-has-[:checked]:text-white" />
+              {o.title}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div>
         <label htmlFor="name" className={label}>Your name <span className="text-orange-600">*</span></label>
         <input id="name" name="name" autoComplete="name" required className={field} {...errProps("name")} />
@@ -125,13 +134,17 @@ export function ContactForm() {
         <label htmlFor="company" className={label}>Company</label>
         <input id="company" name="company" autoComplete="organization" className={field} />
       </div>
-      <div className="sm:col-span-2">
-        <label htmlFor="budget" className={label}>Budget</label>
-        <select id="budget" name="budget" defaultValue="" className={field}>
-          <option value="">Select a range (optional)</option>
-          {budgets.map((b) => <option key={b} value={b}>{b}</option>)}
-        </select>
-      </div>
+      <fieldset className="sm:col-span-2">
+        <legend className={label}>Budget <span className="font-normal text-slate-500">(optional)</span></legend>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
+          {budgets.map((b) => (
+            <label key={b} className={`${chip} justify-center`}>
+              <input type="radio" name="budget" value={b} className="sr-only" />
+              {b}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="sm:col-span-2">
         <label htmlFor="message" className={label}>Tell us about the project <span className="text-orange-600">*</span></label>
         <textarea id="message" name="message" rows={5} required placeholder="What do you want to build, automate or grow? Any deadlines?" className={field} {...errProps("message")} />

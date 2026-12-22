@@ -2,88 +2,92 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 import { services } from "@/data/services";
-import { site, socialLinks } from "@/config/site";
+import { emailDirectory, site, socialLinks } from "@/config/site";
 
 const company = [
-  { label: "Services", href: "/services" },
+  { label: "All services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
-  { label: "Privacy", href: "/privacy" },
-  { label: "Terms", href: "/terms" },
 ];
+
+const heading = "text-[0.78rem] font-semibold uppercase tracking-[0.18em] text-white";
+const link = "text-[0.92rem] text-blue-100/70 transition-colors hover:text-white";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="cv-auto relative overflow-hidden bg-ink text-blue-100/75">
-      <div aria-hidden className="aurora aurora-dark opacity-70" />
-      <div aria-hidden className="dot-grid-light absolute inset-0 [mask-image:linear-gradient(to_bottom,transparent,black)]" />
-      <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_0.8fr_0.8fr] lg:py-20">
-        <div className="max-w-sm">
-          <Logo dark />
-          <p className="mt-6 text-[0.95rem] leading-relaxed">
-            Software, AI and digital marketing, engineered in India for businesses everywhere.
-          </p>
-          <p className="eyebrow mt-6 text-orange-500">{site.secondaryTagline}</p>
-          <ul className="mt-6 space-y-2.5 text-[0.95rem]">
-            <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 hover:text-white"><Icon name="mail" className="h-4 w-4" />{site.email}</a>
-            </li>
-            <li>
-              <a href={`mailto:${site.salesEmail}`} className="inline-flex items-center gap-2 hover:text-white"><Icon name="briefcase" className="h-4 w-4" />{site.salesEmail}</a>
-            </li>
-            {site.phone && (
-              <li>
-                <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-flex items-center gap-2 hover:text-white"><Icon name="phone" className="h-4 w-4" />{site.phone}</a>
-              </li>
+    <footer className="cv-auto relative overflow-hidden bg-ink text-blue-100/70">
+      <div aria-hidden className="aurora aurora-dark opacity-60" />
+      <div className="container-x relative">
+        {/* Brand and navigation */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-12 lg:gap-8">
+          <div className="col-span-2 lg:col-span-3">
+            <Logo dark />
+            <p className="mt-5 max-w-xs text-[0.92rem] leading-relaxed">
+              Software, AI and digital marketing, engineered in India for businesses everywhere.
+            </p>
+            <Link href="/contact" className="btn-light mt-6 !px-5 !py-2.5 !text-[0.92rem]">
+              Start a project <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+            {socialLinks.length > 0 && (
+              <ul className="mt-6 flex flex-wrap gap-4">
+                {socialLinks.map((s) => (
+                  <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className={link}>{s.label}</a></li>
+                ))}
+              </ul>
             )}
-            <li className="inline-flex items-center gap-2"><Icon name="clock" className="h-4 w-4" />{site.timezone}</li>
-          </ul>
-        </div>
+          </div>
 
-        <nav aria-label="Services">
-          <h2 className="eyebrow !text-white/90">Services</h2>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="hover:text-white">{s.title}</Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label="Company">
-          <h2 className="eyebrow !text-white/90">Company</h2>
-          <ul className="mt-5 space-y-2.5 text-[0.95rem]">
-            {company.map((c) => (
-              <li key={c.href}><Link href={c.href} className="hover:text-white">{c.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="eyebrow !text-white/90">Start here</h2>
-          <p className="mt-5 text-[0.95rem]">Tell us what you want to build or grow. We reply within one working day.</p>
-          <Link href="/contact" className="btn-light mt-5 !px-5 !py-2.5">Start a project</Link>
-          {socialLinks.length > 0 && (
-            <ul className="mt-6 flex flex-wrap gap-3 text-[0.9rem]">
-              {socialLinks.map((s) => (
-                <li key={s.label}><a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.label}</a></li>
+          <nav aria-label="Services" className="lg:col-span-3">
+            <h2 className={heading}>Services</h2>
+            <ul className="mt-4 space-y-2.5">
+              {services.map((s) => (
+                <li key={s.slug}><Link href={`/services/${s.slug}`} className={link}>{s.title}</Link></li>
               ))}
             </ul>
-          )}
+          </nav>
+
+          <nav aria-label="Company" className="lg:col-span-2">
+            <h2 className={heading}>Company</h2>
+            <ul className="mt-4 space-y-2.5">
+              {company.map((c) => (
+                <li key={c.href}><Link href={c.href} className={link}>{c.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="col-span-2 lg:col-span-4">
+            <h2 className={heading}>Contact</h2>
+            <ul className="mt-4 space-y-3.5">
+              {emailDirectory.map((e) => (
+                <li key={e.address}>
+                  <a href={`mailto:${e.address}`} className="group flex items-center gap-3">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/[0.06] text-blue-300 ring-1 ring-white/10 transition-colors group-hover:bg-blue-600 group-hover:text-white">
+                      <Icon name={e.icon} className="h-4 w-4" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-[0.7rem] font-semibold uppercase tracking-wider text-blue-100/50">{e.label}</span>
+                      <span className="block text-[0.85rem] text-blue-100/85 [overflow-wrap:anywhere] group-hover:text-white sm:text-[0.9rem]">{e.address}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
-      {/* Big outlined wordmark: one line, sized to the viewport so it always fits */}
-      <div aria-hidden className="container-x relative select-none pb-8">
-        <p className="text-outline-light whitespace-nowrap text-center font-display text-[clamp(2.5rem,13vw,10.5rem)] font-bold leading-none tracking-tight">TWO STACK</p>
-      </div>
-      <div className="relative border-t border-white/10">
-        <div className="container-x flex flex-col items-start justify-between gap-2 py-6 text-[0.85rem] text-blue-100/55 sm:flex-row sm:items-center">
+
+        {/* Bottom bar */}
+        <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-[0.84rem] text-blue-100/50 md:flex-row md:items-center md:justify-between">
           <p>© {year} {site.legalName}. All rights reserved.</p>
-          <p>{site.tagline}</p>
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <li><Link href="/privacy" className="hover:text-white">Privacy</Link></li>
+            <li><Link href="/terms" className="hover:text-white">Terms</Link></li>
+            <li className="inline-flex items-center gap-1.5"><Icon name="clock" className="h-3.5 w-3.5" />{site.timezone}</li>
+            {site.phone && <li><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="hover:text-white">{site.phone}</a></li>}
+          </ul>
+          <p className="text-orange-500/90">{site.tagline}</p>
         </div>
       </div>
     </footer>
