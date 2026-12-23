@@ -90,11 +90,22 @@ export function CtaPanel({ title = "Got a project? Let's stack it up.", text }: 
   return (
     <section className="section-y cv-auto">
       <div className="container-x">
-        <div data-reveal="scale" className="relative overflow-hidden rounded-[2rem] bg-navy-950 px-6 py-16 text-center text-white sm:px-12 md:py-24">
+        <div data-reveal="scale" className="relative overflow-hidden rounded-[2rem] bg-navy-950 px-6 py-16 text-center text-white sm:px-12 md:py-24 xl:py-28">
           <HeroBackdrop dark />
-          <svg aria-hidden className="orbit pointer-events-none absolute left-1/2 top-1/2 hidden h-[52rem] w-[52rem] -translate-x-1/2 -translate-y-1/2 opacity-70 [mask-image:radial-gradient(closest-side,transparent_50%,black_74%)] md:block" viewBox="0 0 400 400">
-            <ellipse cx="200" cy="200" rx="190" ry="68" fill="none" stroke="#F59E0B" strokeWidth="1" strokeDasharray="2 6" transform="rotate(-18 200 200)" />
-            <ellipse cx="200" cy="200" rx="150" ry="150" fill="none" stroke="#38BDF8" strokeOpacity="0.25" strokeDasharray="1 7" />
+          {/* The orbit always fits the card: nothing rotates, so the card edges never cut it.
+              Wide screens get an ellipse that frames the text; phones and tablets get a frame
+              just inside the card edge. Two comets travel along it. */}
+          <svg aria-hidden className="pointer-events-none absolute inset-0 hidden h-full w-full xl:block">
+            <ellipse cx="50%" cy="50%" rx="47%" ry="44%" className="orbit-track" />
+            <ellipse cx="50%" cy="50%" rx="47%" ry="44%" pathLength={100} className="orbit-comet orbit-glow" />
+            <ellipse cx="50%" cy="50%" rx="47%" ry="44%" pathLength={100} className="orbit-comet" />
+            <ellipse cx="50%" cy="50%" rx="47%" ry="44%" pathLength={100} className="orbit-comet orbit-comet-2" />
+          </svg>
+          <svg aria-hidden className="pointer-events-none absolute inset-3 h-[calc(100%-1.5rem)] w-[calc(100%-1.5rem)] overflow-visible xl:hidden">
+            <rect width="100%" height="100%" rx="20" className="orbit-track" />
+            <rect width="100%" height="100%" rx="20" pathLength={100} className="orbit-comet orbit-glow" />
+            <rect width="100%" height="100%" rx="20" pathLength={100} className="orbit-comet" />
+            <rect width="100%" height="100%" rx="20" pathLength={100} className="orbit-comet orbit-comet-2" />
           </svg>
           <div className="relative mx-auto max-w-2xl">
             <Eyebrow dark>{site.secondaryTagline}</Eyebrow>

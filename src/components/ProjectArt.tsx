@@ -21,8 +21,8 @@ const panel = "rounded-xl border border-white/80 bg-white/90 shadow-[0_12px_30px
 
 const scenes: Record<ArtKind, React.ReactNode> = {
   invoice: (
-    // The row is ~23rem wide: scale it down on narrow cards instead of letting flexbox squash it.
-    <div className="absolute inset-0 flex scale-[0.68] items-center justify-center gap-3 whitespace-nowrap @[19rem]:scale-[0.8] @[22rem]:scale-90 @[25rem]:scale-100 [&>*]:shrink-0">
+    // The row is 424px wide: each step keeps it at least 12px inside the card (scale <= (width - 24) / 424).
+    <div className="absolute inset-0 flex scale-[0.56] items-center justify-center gap-3 whitespace-nowrap @[18rem]:scale-[0.62] @[20.5rem]:scale-[0.7] @[23rem]:scale-[0.8] @[25.75rem]:scale-[0.9] @[28.5rem]:scale-100 [&>*]:shrink-0">
       <div className={`${panel} w-28 p-3`}>
         <div className="flex items-center gap-1.5 text-[10px] font-semibold text-navy-950"><Icon name="docs" className="h-3.5 w-3.5 text-blue-600" /> INV-2041</div>
         <div className="mt-2 space-y-1.5">
@@ -118,8 +118,9 @@ const scenes: Record<ArtKind, React.ReactNode> = {
         </div>
         <svg viewBox="0 0 240 70" className="mt-2 h-16 w-full">
           {[18, 36, 54].map((y) => <line key={y} x1="0" x2="240" y1={y} y2={y} stroke="#DDE1EA" strokeDasharray="3 4" />)}
-          <path className="draw" style={{ "--len": 300 } as React.CSSProperties} d="M0 62 L30 58 L60 60 L90 48 L120 44 L150 30 L180 26 L210 14 L240 6" fill="none" stroke="url(#seoline)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="240" cy="6" r="4" fill="#F59E0B" className="pulse-dot" />
+          <path className="draw" style={{ "--len": 300 } as React.CSSProperties} d="M0 62 L30 58 L60 60 L90 48 L120 44 L150 30 L180 26 L210 14 L232 8" fill="none" stroke="url(#seoline)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          {/* fill-box origin: an SVG shape otherwise scales from the drawing's corner and jumps sideways */}
+          <circle cx="232" cy="8" r="4" fill="#F59E0B" className="pulse-dot [transform-box:fill-box] [transform-origin:center]" />
           <defs><linearGradient id="seoline" x1="0" x2="1"><stop stopColor="#6D3BEF" /><stop offset="1" stopColor="#1E4FD8" /></linearGradient></defs>
         </svg>
       </div>
